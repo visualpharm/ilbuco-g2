@@ -159,7 +159,7 @@ Cercado pelas antigas florestas de pinheiros de Cariló com trilhas levando a pr
 
 ## 📝 Regras da Casa
 
-🤫 Ambiente tranquilo mantido (sem música audível fora dos quartos)🚫 Sem festas (câmeras de monitoramento apenas em áreas comuns)🧹 Limpar espaços compartilhados após o uso🐶 Animais bem-vindos (depósito + taxa de limpeza hipoalergênica necessária)🔑 Check-in/out flexível quando a agenda permitirPerfeito para: Casais, trabalhadores remotos, nômades digitais, amantes da natureza, estadias estendidas, retiros criativos, ou qualquer um procurando conforto de luxo na mais bela comunidade de floresta costeira da Argentina.
+🤫 Ambiente tranquilo mantido (sem música audível fora dos quartos)🚫 Sem festas (câmeras de segurança apenas no exterior (entrada, garagem e porta de serviço); não há câmeras dentro da casa)🧹 Limpar espaços compartilhados após o uso🐶 Animais bem-vindos (depósito + taxa de limpeza hipoalergênica necessária)🔑 Check-in/out flexível quando a agenda permitirPerfeito para: Casais, trabalhadores remotos, nômades digitais, amantes da natureza, estadias estendidas, retiros criativos, ou qualquer um procurando conforto de luxo na mais bela comunidade de floresta costeira da Argentina.
 
 ## 🗺️ Como encontrar sua estadia
 

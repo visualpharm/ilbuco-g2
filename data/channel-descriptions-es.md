@@ -159,7 +159,7 @@ Rodeado por los antiguos bosques de pinos de Cariló con senderos que llevan a p
 
 ## 📝 Reglas de la Casa
 
-🤫 Ambiente tranquilo mantenido (no música audible fuera de las habitaciones)🚫 No fiestas (cámaras de monitoreo solo en áreas comunes)🧹 Limpiar espacios compartidos después del uso🐶 Mascotas bienvenidas (depósito + tarifa de limpieza hipoalergénica requerida)🔑 Check-in/out flexible cuando el horario lo permitaPerfecto para: Parejas, trabajadores remotos, nómadas digitales, amantes de la naturaleza, estadías extendidas, retiros creativos, o cualquiera que busque comodidad de lujo en la comunidad de bosque costero más hermosa de Argentina.
+🤫 Ambiente tranquilo mantenido (no música audible fuera de las habitaciones)🚫 No fiestas (cámaras de seguridad solo en el exterior (entrada, garaje y puerta de servicio); no hay cámaras dentro de la casa)🧹 Limpiar espacios compartidos después del uso🐶 Mascotas bienvenidas (depósito + tarifa de limpieza hipoalergénica requerida)🔑 Check-in/out flexible cuando el horario lo permitaPerfecto para: Parejas, trabajadores remotos, nómadas digitales, amantes de la naturaleza, estadías extendidas, retiros creativos, o cualquiera que busque comodidad de lujo en la comunidad de bosque costero más hermosa de Argentina.
 
 ## 🗺️ Cómo encontrar tu estadía
 

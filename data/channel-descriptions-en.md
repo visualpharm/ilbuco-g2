@@ -160,7 +160,7 @@ Surrounded by Cariló's ancient pine forests with walking trails leading to pris
 
 ## 📝 House Guidelines
 
-🤫 Quiet environment maintained (no music audible outside rooms)🚫 No parties (monitoring cameras in common areas only)🧹 Clean shared spaces after use🐶 Pets welcome (deposit + hypoallergenic cleaning fee required)🔑 Flexible check-in/out when schedule permitsPerfect for: Couples, remote workers, digital nomads, nature lovers, extended stays, creative retreats, or anyone seeking luxury comfort in Argentina's most beautiful coastal forest community.
+🤫 Quiet environment maintained (no music audible outside rooms)🚫 No parties (security cameras outside only: entrance, garage and service door; no cameras inside the house)🧹 Clean shared spaces after use🐶 Pets welcome (deposit + hypoallergenic cleaning fee required)🔑 Flexible check-in/out when schedule permitsPerfect for: Couples, remote workers, digital nomads, nature lovers, extended stays, creative retreats, or anyone seeking luxury comfort in Argentina's most beautiful coastal forest community.
 
 ## 🗺️ How to find your stay
 
