@@ -76,3 +76,8 @@ Production project: Vercel `ilbuco` (ilbuco.com.ar). The `ilbuco-g2` project has
 - The route now reads the conversation once (`enrichMessageEvent`, lib/hub-wake.ts): the message with the event's id, else the newest; host replies are recognised as the host's. A skipped wake logs `[hub wake] skipped … role=…`.
 - Test with the thin shape, not an invented one: POST `{event, conversation_id, message_id of a real guest message, test: true}` with the `Hostex-Webhook-Secret-Token` header; the relay log (`~/Library/Logs/hub-wake-relay.log`) must show 200.
 - Vercel runtime logs live about 23 hours on this plan and have no text search: `vercel logs -p ilbuco -e production --since <ISO> --until <ISO> -q 'requestPath:*hostex-webhook*' --json` over a 20-minute window around the message, filter locally (calendar events are ~95% of the lines). The CLI token refreshes itself on any `npx vercel` call.
+
+## No PIN email to OTA relay addresses (2026-12-02)
+
+- Booking relays (`*@guest.booking.com`) drop mail from senders not approved in the extranet (Property → Messaging preferences → Security settings): the PIN emails to Viola Belu and Luciano Galosi bounced as «Your email did not reach the guest» while Mailgun accepted them and we stored `sent: true`. The Hostex thread reaches these guests.
+- `pinChannelsFor()` / `isOtaRelayEmail()` (lib/messaging.ts): Booking, Airbnb and Expedia relay addresses get only the Hostex channel.

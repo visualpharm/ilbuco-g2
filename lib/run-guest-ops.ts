@@ -52,7 +52,7 @@ import {
   checkOut as poolCheckOut, release as poolRelease, generatePin, needsNewPin,
   missingBackupNames, reconcileBackupSlot, poolStats,
 } from './pin-pool';
-import { deliverPin, keyBoxCodeFor, type PinMessageData } from './messaging';
+import { deliverPin, keyBoxCodeFor, pinChannelsFor, type PinMessageData } from './messaging';
 import { getPropertyName, getFullReservations, getReservation, ILBUCO_PROPERTY_IDS } from './hostex-api';
 import { stayBoundary, hoursUntil, isDeliveryDue, PIN_TIMEZONE } from './guest-pin-times';
 
@@ -380,7 +380,7 @@ async function deliverIfDue(state: GuestOpsState, reservationCode: string): Prom
   if (a.lockStatus !== 'synced' && a.lockStatus !== 'backup') return state;
   if (!isDeliveryDue(a.checkIn, new Date(), a.createdAt) || hoursUntil(a.checkOut) < 0) return state;
 
-  const wanted: DeliveryChannel[] = ['email', 'hostex'];
+  const wanted: DeliveryChannel[] = pinChannelsFor(a.guestEmail);
   const pending = wanted.filter(ch => !a.channels.some(c => c.channel === ch && c.sent));
   if (!pending.length) return state;
 

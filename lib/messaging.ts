@@ -185,6 +185,22 @@ async function deliverViaChannel(
   }
 }
 
+/**
+ * OTA relay addresses (Booking guest.booking.com, Airbnb, Expedia) drop mail from senders
+ * not approved in the extranet — Booking bounced the PIN emails on 2026-12-02 while we counted
+ * them as sent. The Hostex thread reaches these guests, so they get no email channel.
+ */
+const OTA_RELAY_DOMAINS = ['guest.booking.com', 'guest.airbnb.com', 'm.expediapartnercentral.com'];
+export function isOtaRelayEmail(addr?: string | null): boolean {
+  const d = (addr ?? '').trim().toLowerCase().split('@')[1] ?? '';
+  return OTA_RELAY_DOMAINS.some(x => d === x || d.endsWith('.' + x));
+}
+
+/** Channels worth trying for this guest: no email to an OTA relay address. */
+export function pinChannelsFor(guestEmail?: string | null): DeliveryChannel[] {
+  return isOtaRelayEmail(guestEmail) ? ['hostex'] : ['email', 'hostex'];
+}
+
 export interface DeliverPinOptions {
   guestEmail?: string;
   conversationId?: string;
@@ -200,7 +216,7 @@ export async function deliverPin(
   data: PinMessageData,
   opts: DeliverPinOptions
 ): Promise<ChannelStatus[]> {
-  const channels = opts.channels ?? ['email', 'hostex'];
+  const channels = (opts.channels ?? ['email', 'hostex']).filter(ch => ch !== 'email' || !isOtaRelayEmail(opts.guestEmail));
   const results: ChannelStatus[] = [];
 
   // Run all channels in parallel — they're independent
