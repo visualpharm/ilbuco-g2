@@ -93,6 +93,8 @@ export function buildPinText(data: PinMessageData): string {
   }
   msg += `\nThe code works during your stay only.\n`;
   msg += `El código funciona solo durante tu estadía.\n`;
+  msg += `\n🍽️ Dishes and things from your suite go back to your suite after using them in the living room.\n`;
+  msg += `La vajilla y las cosas de tu suite vuelven a tu suite después de usarlas en el living.\n`;
   msg += `\n🏠 House manager / Encargada de la casa: Melody, ${HOUSE_MANAGER_WA}\n`;
   if (data.wabaNumber) {
     msg += `\n📱 Questions? WhatsApp us: https://wa.me/${data.wabaNumber.replace(/[^\d]/g, '')}`;

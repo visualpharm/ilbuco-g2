@@ -197,18 +197,21 @@ Falta algo ou precisa de um extra? Escreva pra gente que a gente resolve.
 - 🤫 Silencio de 23:00 a 08:00. Cuidemos a los vecinos.
 - 👥 Sin fiestas ni huéspedes extra sin avisar.
 - ♻️ Reciclables en su cesto.
+- 🍽️ Lo que es de tu suite (vajilla, mantas, toallas) vuelve a tu suite después de usarlo en el living o la terraza.
 
 Gracias por cuidar la casa como si fuera tuya.`,
         en: `- 🚭 No smoking inside the house.
 - 🤫 Quiet hours 11:00 PM to 8:00 AM. Let's look after the neighbours.
 - 👥 No parties or extra guests without telling us.
 - ♻️ Recyclables in their bin.
+- 🍽️ Things from your suite (dishes, blankets, towels) go back to your suite after you use them in the living room or on the terrace.
 
 Thanks for treating the house as if it were your own.`,
         pt: `- 🚭 Não se fuma dentro da casa.
 - 🤫 Silêncio das 23:00 às 08:00. Vamos cuidar dos vizinhos.
 - 👥 Sem festas nem hóspedes extras sem avisar.
 - ♻️ Recicláveis no cesto certo.
+- 🍽️ O que é da sua suíte (louça, mantas, toalhas) volta para a sua suíte depois de usar na sala ou no terraço.
 
 Obrigado por cuidar da casa como se fosse sua.`,
       },
