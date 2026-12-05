@@ -12,7 +12,7 @@
  */
 
 import { sendEmail, isMailConfigured } from './mail';
-import { sendMessage } from './hostex-api';
+import { sendMessage, getConversation } from './hostex-api';
 import type { ChannelStatus, DeliveryChannel } from './guest-ops-store';
 
 // ─── Key boxes ───────────────────────────────────────────────────────────────
@@ -156,6 +156,17 @@ export interface DeliveryResult {
   error?: string;
 }
 
+/** A check-in message with this exact code is already in the host's side of the thread. */
+export function pinAlreadyInThread(
+  messages: Array<{ sender_role?: string; content?: string | null }>,
+  pin: string | number,
+): boolean {
+  const code = String(pin);
+  const re = new RegExp(`(^|\\D)${code}(\\D|$)`);
+  return messages.some(m =>
+    m.sender_role === 'host' && (m.content ?? '').includes('🔑') && re.test(m.content ?? ''));
+}
+
 /**
  * Attempt to deliver the PIN via a single channel.
  */
@@ -175,6 +186,10 @@ async function deliverViaChannel(
 
       case 'hostex': {
         if (!opts.conversationId) return { channel, sent: false, error: 'No conversation ID' };
+        // The thread is the ledger: concurrent cron jobs can overwrite the "sent" flag in the
+        // stored state (David Calvelo got the same code 4 times, 2026-12-05) — never repeat it.
+        const thread = await getConversation(opts.conversationId).catch(() => null);
+        if (thread && pinAlreadyInThread(thread.messages ?? [], data.pin)) return { channel, sent: true };
         await sendMessage(opts.conversationId, buildPinText(data));
         return { channel, sent: true };
       }

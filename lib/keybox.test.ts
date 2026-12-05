@@ -54,3 +54,15 @@ test('check-in message gives the house manager contact', () => {
   assert.ok(buildPinText(base).includes('wa.me/5492254612897'));
   assert.ok(buildPinEmail(base).html.includes('wa.me/5492254612897'));
 });
+
+test('a check-in message with the same code in the thread blocks a repeat', async () => {
+  const { pinAlreadyInThread } = await import('./messaging');
+  const sent = { sender_role: 'host', content: '🔑 *Paraiso — Check-in*\n\nCódigo: 4821#\n' };
+  assert.equal(pinAlreadyInThread([sent], 4821), true);
+  assert.equal(pinAlreadyInThread([sent], '4821'), true);
+  assert.equal(pinAlreadyInThread([sent], 482), false);           // not a substring match
+  assert.equal(pinAlreadyInThread([sent], 9999), false);          // a new code is sent
+  assert.equal(pinAlreadyInThread([{ ...sent, sender_role: 'guest' }], 4821), false);
+  assert.equal(pinAlreadyInThread([{ sender_role: 'host', content: 'tu reserva 4821' }], 4821), false);
+  assert.equal(pinAlreadyInThread([], 4821), false);
+});

@@ -464,7 +464,7 @@ export function earliestStays(cal: VoiceCalendar, units: UnitInfo[], from: strin
 /** suggest_stays: the caller has no exact dates — the code picks them, the agent sells them. */
 export async function voiceSuggest(r: SuggestRequest, deps: QuoteDeps = {}): Promise<VoiceQuote> {
   const today = todayArt(deps.now);
-  let from = ISO_RE.test(r.from) && r.from > today ? r.from : today;
+  const from = ISO_RE.test(r.from) && r.from > today ? r.from : today;
   const span = (a: string, b: string) => stayNights(a, b).length;
   let until = ISO_RE.test(r.until) && r.until > from ? r.until : addDays(from, 30);
   if (span(from, until) > 62) until = addDays(from, 62);
