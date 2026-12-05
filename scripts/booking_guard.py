@@ -51,6 +51,44 @@ def command_json(args):
 
 
 _KEY = None
+CACHE_DIR = Path.home() / '.cache/ilbuco-guard'
+CACHE_TTL = 3600
+ENV_FILE = Path(__file__).resolve().parent.parent / '.env.local'
+
+
+def cached_credential():
+    """Key cached by an earlier successful opx read, if younger than CACHE_TTL."""
+    f = CACHE_DIR / 'hostex_key'
+    try:
+        if time.time() - f.stat().st_mtime < CACHE_TTL:
+            return f.read_text().strip() or None
+    except OSError:
+        pass
+    return None
+
+
+def store_credential(value):
+    try:
+        CACHE_DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
+        tmp = CACHE_DIR / 'hostex_key.tmp'
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, 'w') as fh:
+            fh.write(value)
+        tmp.replace(CACHE_DIR / 'hostex_key')
+    except OSError as e:
+        print(f'booking_guard: key cache not written: {type(e).__name__}', file=sys.stderr, flush=True)
+
+
+def env_file_credential():
+    """Fallback when 1Password refuses (cooldown, rate limit, timeout)."""
+    try:
+        for line in ENV_FILE.read_text().splitlines():
+            k, sep, v = line.partition('=')
+            if sep and k.strip() == 'HOSTEX_API_KEY':
+                return v.strip().strip('"\'') or None
+    except OSError:
+        pass
+    return None
 
 
 def read_credential():
@@ -64,6 +102,9 @@ def read_credential():
     value, never argv) ends up in the error that status.json keeps.
     """
     global _KEY
+    if _KEY:
+        return _KEY
+    _KEY = cached_credential()
     if _KEY:
         return _KEY
     timeout = float(os.environ.get('GUARD_CREDENTIAL_TIMEOUT', '75'))
@@ -97,6 +138,7 @@ def read_credential():
             stderr = err.read().decode(errors='replace').strip()
         if rc == 0 and value:
             _KEY = value
+            store_credential(value)
             return value
         tail = stderr.splitlines()[-1][-150:] if stderr else ''
         cause = f'attempt {attempt+1}: {cause} in {time.monotonic()-started:.0f}s' + (f' ({tail})' if tail else '')
@@ -104,7 +146,14 @@ def read_credential():
         print('booking_guard: Hostex credential ' + cause, file=sys.stderr, flush=True)
         if attempt < 2:
             time.sleep(pause)
-    raise RuntimeError('Hostex credential unavailable from 1Password (opx): ' + '; '.join(causes))
+    value = env_file_credential()
+    if value:
+        print('booking_guard: Hostex key taken from .env.local fallback (1Password refused)',
+              file=sys.stderr, flush=True)
+        _KEY = value
+        return value
+    raise RuntimeError('Hostex credential unavailable from 1Password (opx) and no HOSTEX_API_KEY in .env.local: '
+                       + '; '.join(causes))
 
 
 class Hostex:

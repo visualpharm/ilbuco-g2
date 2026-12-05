@@ -29,6 +29,7 @@ case "$step" in
   hang) exec sleep 30 ;;
   daemon) [ "$OP_CACHE" = false ] && echo tok || exec sleep 30 ;;
   orphan) sleep 30 & echo tok ;;
+  cool) echo "1Password rate-limited — cooldown 60s" >&2; exit 1 ;;
   fail) echo "network blip" >&2; exit 1 ;;
   notoken) echo "no token" >&2; exit 78 ;;
   *) echo tok ;;
@@ -51,6 +52,12 @@ class CredentialTests(unittest.TestCase):
         self.addCleanup(patcher.stop)
         g._KEY = None
         self.addCleanup(setattr, g, '_KEY', None)
+        self.cache = Path(self.dir.name)/'cache'
+        self.env = Path(self.dir.name)/'env.local'
+        for name, val in (('CACHE_DIR', self.cache), ('ENV_FILE', self.env)):
+            pp = patch.object(g, name, val)
+            pp.start()
+            self.addCleanup(pp.stop)
 
     def read(self, plan, limit=15):
         env = {'FAKE_OPX_PLAN': plan, 'FAKE_OPX_COUNT': str(self.count),
@@ -103,6 +110,32 @@ class CredentialTests(unittest.TestCase):
         r = self.read('notoken,notoken,notoken')
         self.assertRegex(str(r['error']), 'unavailable from 1Password.*exit 78.*no token')
         self.assertEqual(r['calls'], 3)
+
+    def test_rate_limited_opx_falls_back_to_env_file(self):
+        self.env.write_text('A=1\nHOSTEX_API_KEY="envkey"\n')
+        r = self.read('cool,cool,cool')
+        self.assertEqual(r.get('key'), 'envkey', r.get('error'))
+
+    def test_opx_key_cached_and_reused_across_processes(self):
+        self.assertEqual(self.read('ok')['key'], 'tok')
+        self.assertEqual((self.cache/'hostex_key').stat().st_mode & 0o777, 0o600)
+        g._KEY = None
+        r = self.read('cool,cool,cool')
+        self.assertEqual(r.get('key'), 'tok', r.get('error'))
+        self.assertEqual(r['calls'], 1)
+
+    def test_stale_cache_ignored(self):
+        self.assertEqual(self.read('ok')['key'], 'tok')
+        old = time.time()-7200
+        os.utime(self.cache/'hostex_key', (old, old))
+        g._KEY = None
+        r = self.read('ok,cool,cool,cool')  # counter continues: call 2 onwards is cooldown
+        self.assertIn('unavailable', str(r['error']))
+
+    def test_no_source_gives_explicit_error(self):
+        r = self.read('cool,cool,cool')
+        self.assertRegex(str(r['error']), 'cooldown 60s')
+        self.assertNotIn('envkey', str(r['error']))
 
     def test_transient_failure_retried(self):
         r = self.read('fail,fail,ok')
