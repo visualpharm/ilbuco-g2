@@ -78,6 +78,7 @@ export function buildPinText(data: PinMessageData): string {
     msg += `Caja de llaves (${data.propertyName}): *${data.keyBoxCode}*\n`;
     msg += `It is the box next to the door of ${data.propertyName} / Es la caja al costado de la puerta de ${data.propertyName}:\n`;
     msg += `🖼 ${KEYBOX_PICTURE_URL}\n`;
+    msg += `Every time you go out, leave the key in the box / Cada vez que salgas, dejá la llave en la caja.\n`;
   }
   msg += `\n`;
   msg += `How to open the front door: touch the black panel to light it up, type *${data.pin}* and press ↵ (bottom right). Green light → push the handle down.\n`;

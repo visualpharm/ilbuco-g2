@@ -77,6 +77,8 @@ Tiveram um serviço ruim, desculpe 😕`,
         es: `**Entrada:** desde las 15:00. La puerta abre con código, te lo enviamos antes de tu llegada.
 **Salida:** hasta las 11:00.
 
+Cada vez que salgas de la casa, dejá la llave de tu suite en la caja de llaves al lado de su puerta. Así no se pierde.
+
 **Antes de irte:**
 - Dejá las llaves donde las encontraste.
 - Apagá los aires y las luces.
@@ -87,6 +89,8 @@ Tiveram um serviço ruim, desculpe 😕`,
         en: `**Check-in:** from 3:00 PM. The door opens with a code, we send it before you arrive.
 **Check-out:** by 11:00 AM.
 
+Every time you go out, leave your suite key in the key box next to its door. That way it never gets lost.
+
 **Before you leave:**
 - Leave the keys where you found them.
 - Turn off the A/C and the lights.
@@ -96,6 +100,8 @@ Tiveram um serviço ruim, desculpe 😕`,
 Arriving earlier or leaving later? Message us and we'll sort it out.`,
         pt: `**Check-in:** a partir das 15:00. A porta abre com código, enviamos antes da sua chegada.
 **Check-out:** até as 11:00.
+
+Sempre que sair da casa, deixe a chave da sua suíte na caixa de chaves ao lado da porta dela. Assim ela não se perde.
 
 **Antes de sair:**
 - Deixe as chaves onde as encontrou.
