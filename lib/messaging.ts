@@ -157,6 +157,35 @@ export interface DeliveryResult {
   error?: string;
 }
 
+// ─── Check-out reminder (evening before) ────────────────────────────────────
+
+export const CHECKOUT_REMINDER_MARK = '🧳';
+
+/** Evening-before reminder: check-out time, key back in its box, and when they leave (housekeeping plans by it). */
+export function buildCheckoutReminderText(d: { guestName: string; propertyName: string; keyBoxCode?: string }): string {
+  const key = d.keyBoxCode
+    ? `Please leave the key in the key box next to the door of ${d.propertyName}.\n` +
+      `Dejá la llave en la caja de llaves al lado de la puerta de ${d.propertyName}.\n\n`
+    : '';
+  return `${CHECKOUT_REMINDER_MARK} *${d.propertyName} — Check-out*\n\n` +
+    `Hola ${d.guestName}! / Hi ${d.guestName}!\n\n` +
+    `Mañana el check-out es hasta las 11:00. / Check-out tomorrow is by 11:00.\n\n` +
+    key +
+    `¿A qué hora piensan salir? Así organizamos la limpieza.\n` +
+    `What time do you plan to leave? It helps us plan the cleaning.\n\n` +
+    `¿Quieren quedarse más? Escribinos. / Want to stay longer? Message us.`;
+}
+
+/** Sent in the last 36 h (a repeat guest's thread keeps reminders of earlier stays). */
+export function checkoutReminderInThread(
+  messages: Array<{ sender_role?: string; content?: string | null; created_at?: string }>,
+  now = Date.now(),
+): boolean {
+  return messages.some(m => m.sender_role === 'host'
+    && (m.content ?? '').startsWith(`${CHECKOUT_REMINDER_MARK} *`)
+    && (!m.created_at || now - new Date(m.created_at).getTime() < 36 * 3600_000));
+}
+
 /** A check-in message with this exact code is already in the host's side of the thread. */
 export function pinAlreadyInThread(
   messages: Array<{ sender_role?: string; content?: string | null }>,

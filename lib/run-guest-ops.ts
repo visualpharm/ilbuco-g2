@@ -52,8 +52,8 @@ import {
   checkOut as poolCheckOut, release as poolRelease, generatePin, needsNewPin,
   missingBackupNames, reconcileBackupSlot, poolStats,
 } from './pin-pool';
-import { deliverPin, keyBoxCodeFor, pinChannelsFor, type PinMessageData } from './messaging';
-import { getPropertyName, getFullReservations, getReservation, ILBUCO_PROPERTY_IDS } from './hostex-api';
+import { deliverPin, keyBoxCodeFor, pinChannelsFor, buildCheckoutReminderText, checkoutReminderInThread, type PinMessageData } from './messaging';
+import { getPropertyName, getFullReservations, getReservation, getConversation, sendMessage, ILBUCO_PROPERTY_IDS } from './hostex-api';
 import { stayBoundary, hoursUntil, isDeliveryDue, PIN_TIMEZONE } from './guest-pin-times';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -929,7 +929,54 @@ export async function runPostCheckoutSweep(dryRun = false): Promise<GuestOpsRepo
     s = await loadState(); // revokeAssignment persisted
   }
 
-  return { job: 'post-checkout', success: errors.length === 0, details: `${processed} checked out`, processed, errors, at: new Date().toISOString() };
+  let reminded = 0;
+  try {
+    const r = await sendCheckoutReminders(dryRun);
+    reminded = r.sent;
+    errors.push(...r.errors);
+  } catch (err) {
+    errors.push(`Check-out reminders: ${err instanceof Error ? err.message : String(err)}`);
+  }
+
+  return { job: 'post-checkout', success: errors.length === 0, details: `${processed} checked out, ${reminded} check-out reminders`, processed, errors, at: new Date().toISOString() };
+}
+
+/** Evening hours (ART) when the day-before check-out reminder goes out. */
+const CHECKOUT_REMINDER_FROM_HOUR = 18;
+const CHECKOUT_REMINDER_TO_HOUR = 22;
+
+/**
+ * Evening before check-out: remind the time, ask to leave the key in its box and when they leave.
+ * The Hostex thread is the ledger (state writes race between crons), so a reminder is never repeated.
+ */
+async function sendCheckoutReminders(dryRun: boolean): Promise<{ sent: number; errors: string[] }> {
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: PIN_TIMEZONE, hour: '2-digit', hourCycle: 'h23' }).format(new Date()));
+  if (hour < CHECKOUT_REMINDER_FROM_HOUR || hour >= CHECKOUT_REMINDER_TO_HOUR) return { sent: 0, errors: [] };
+  const tomorrow = arDate(1);
+  const state = await loadState();
+  const errors: string[] = [];
+  let sent = 0;
+  const seen = new Set<string>();
+  for (const a of Object.values(state.pinAssignments)) {
+    if (a.isPermanent || a.isManual || !a.conversationId || a.lockStatus === 'revoked') continue;
+    if (a.checkOut.slice(0, 10) !== tomorrow || seen.has(a.conversationId)) continue;
+    seen.add(a.conversationId);
+    try {
+      const thread = await getConversation(a.conversationId);
+      if (checkoutReminderInThread(thread.messages ?? [])) continue;
+      const text = buildCheckoutReminderText({
+        guestName: a.guestName.split(' ')[0] || a.guestName,
+        propertyName: a.propertyName,
+        keyBoxCode: keyBoxCodeFor(a.propertyName),
+      });
+      if (dryRun) { console.log(`[guest-ops dry-run] Would remind check-out ${a.reservationCode}`); continue; }
+      await sendMessage(a.conversationId, text);
+      sent++;
+    } catch (err) {
+      errors.push(`Check-out reminder ${a.reservationCode}: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+  return { sent, errors };
 }
 
 /**

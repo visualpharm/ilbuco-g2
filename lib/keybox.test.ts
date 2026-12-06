@@ -66,3 +66,18 @@ test('a check-in message with the same code in the thread blocks a repeat', asyn
   assert.equal(pinAlreadyInThread([{ sender_role: 'host', content: 'tu reserva 4821' }], 4821), false);
   assert.equal(pinAlreadyInThread([], 4821), false);
 });
+
+test('check-out reminder: time, key box only where there is one, asks when they leave', async () => {
+  const { buildCheckoutReminderText, checkoutReminderInThread } = await import('./messaging');
+  const t = buildCheckoutReminderText({ guestName: 'Ana', propertyName: 'Giardino', keyBoxCode: '1111' });
+  assert.match(t, /hasta las 11:00/);
+  assert.match(t, /caja de llaves al lado de la puerta de Giardino/);
+  assert.match(t, /A qué hora/);
+  assert.doesNotMatch(t, /1111/);                                   // the box code is not repeated
+  assert.doesNotMatch(buildCheckoutReminderText({ guestName: 'Ana', propertyName: 'Il Buco entero' }), /caja/);
+  const now = Date.parse('2026-12-06T22:00:00Z');
+  const msg = { sender_role: 'host', content: t, created_at: '2026-12-06T21:30:00Z' };
+  assert.equal(checkoutReminderInThread([msg], now), true);
+  assert.equal(checkoutReminderInThread([{ ...msg, created_at: '2026-11-20T21:30:00Z' }], now), false); // earlier stay
+  assert.equal(checkoutReminderInThread([{ ...msg, sender_role: 'guest' }], now), false);
+});
