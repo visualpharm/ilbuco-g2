@@ -127,6 +127,8 @@ export interface VoiceNotice {
   hold_id?: string;
   reservation?: string;
   reason?: string;
+  /** Fixed topic of a callback (app/api/vapi/server callbackTopic) */
+  topic?: string;
   call_id?: string;
   test?: boolean;
 }

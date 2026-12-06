@@ -159,12 +159,26 @@ async function toolCheckPayment(p: Record<string, unknown>, ctx: CallCtx): Promi
   }
 }
 
+/** A fixed topic for a callback note: the hub never receives the caller's free text (06.12 injections). */
+function callbackTopic(reason: string): string {
+  const r = reason.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (/pag|transfer|sena|deposit/.test(r)) return 'pago';
+  if (/precio|cuesta|cuanto|tarifa|descuento/.test(r)) return 'precio';
+  if (/libre|disponib|fecha/.test(r)) return 'disponibilidad';
+  if (/reserv|alquil/.test(r)) return 'reserva';
+  if (/llave|codigo|puerta|llego|llegada|entrar|check.?in/.test(r)) return 'llegada';
+  if (/queja|reclamo|problema|roto|no funciona/.test(r)) return 'queja';
+  if (/estad|habitacion|suite|wifi|limpieza|check.?out|salida/.test(r)) return 'estadia';
+  return 'otro';
+}
+
 async function toolTakeMessage(p: Record<string, unknown>, ctx: CallCtx): Promise<string> {
   const name = str(p.name, 80);
   const phone = normalizePhone(str(p.phone, 30)) || ctx.caller;
-  const reason = str(p.reason, 500);
+  // The caller's own words stay in Vapi (call record); the hub gets only a fixed topic.
+  const topic = callbackTopic(str(p.reason, 500));
   const res = await notifyVoice({
-    id: `${ctx.callId}-callback-${Date.now().toString(36)}`, kind: 'callback', name, phone, reason,
+    id: `${ctx.callId}-callback-${Date.now().toString(36)}`, kind: 'callback', name, phone, topic,
     call_id: ctx.callId, ...(ctx.test ? { test: true } : {}),
   });
   if (!res.ok) console.error('[Vapi Server] take_message notify failed:', res.status ?? res.error);
