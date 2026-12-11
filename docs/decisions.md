@@ -190,3 +190,10 @@ Source: task d2601590.
 - **Rejected:** 20 000 per hour; 25 % of a night (card options, Ivan chose the flat 50 000).
 - **Undo:** set `LATE_CHECKOUT_PRICE` to null (page shows availability, takes no payment) or remove the signs.
 - **By:** meetings-2411 (task), agent (task/late-checkout).
+
+## 2026-12-11 — Direct site 10 % under Airbnb, short stays in season
+- **Decided:** the pricing run caps every booking_site night at the Airbnb price of the same unit minus 10 % (`lib/ota-parity.ts`, `DIRECT_DISCOUNT`), never below the price floor or the fiestas peak base; manual overrides untouched. Min stay in Dec 15–Jan 31 is 2 nights, fiestas (Dec 24–Jan 2) 3 — the same as Airbnb/Booking.
+- **Why:** the site cost $219–308 in Jan–Feb against $180 on Airbnb and asked for 7/14 nights; Ivan: «сайт немножко дешевле, чем Airbnb и Booking, процентов на 10 … поделить комиссию» (q5526211, m5527461).
+- **Rejected:** parity without a discount (first answer, superseded the same day); keeping the long fiestas min stay.
+- **Undo:** set `DIRECT_DISCOUNT` to 0 (parity) or drop the `capToOta` wrap in `lib/run-pricing.ts`; min stays live in the pricing config `stayPolicy`.
+- **By:** ilbuco-business.

@@ -21,6 +21,7 @@ import { loadConfig, saveConfig } from './pricing-config';
 import { minStayForDate, suitesClosedForDate, DEFAULT_STAY_POLICY, type StayPolicy } from './stay-policy';
 import {
   getCalendarAvailability,
+  getAirbnbPrices,
   getReservations,
   updateListingPrices,
   updateListingRestrictions,
@@ -30,8 +31,10 @@ import {
 import { syncInventories, type SyncResult } from './inventory-sync';
 import { prePushGates, postPushVerify, CASA_MIN, CASA_MAX, type GateViolation, type VerifyResult } from './sanity-checks';
 import { sendPricingAlert } from './pricing-alerts';
-import { addDays } from './season-calendar';
+import { addDays, isFiestasNight } from './season-calendar';
 import { priceFloor } from './price-floor';
+import { AIRBNB_REFERENCE, capToOta, capValueToOta } from './ota-parity';
+import { BASE_PRICES } from './pricing-engine';
 
 const ENGINE_VERSION = 'v2.4-gated';
 
@@ -94,10 +97,13 @@ export async function runPricingUpdate(dryRun: boolean, daysAhead: number, by: s
   // Calendar (current prices for the change report) + reservations (occupancy).
   // Demand pacing must see REAL bookings only — calendar inventory also goes to 0
   // for our own cross-block/whole-house-only closures, which is not demand.
-  const [cal, reservations] = await Promise.all([
+  const [cal, reservations, airbnb] = await Promise.all([
     getCalendarAvailability(startDate, endDate),
     getReservations(addDays(startDate, -35), endDate),
+    // Parity reference; a failed read leaves the engine price uncapped.
+    getAirbnbPrices(Object.values(AIRBNB_REFERENCE), startDate, endDate).catch(() => new Map<string, Map<string, number>>()),
   ]);
+  const otaFor = (listingId: string) => airbnb.get(AIRBNB_REFERENCE[listingId]);
   const byRoom = new Map(cal.rooms.map(r => [r.name, r]));
 
   const bookedByProperty = new Map<number, Set<string>>();
@@ -122,12 +128,17 @@ export async function runPricingUpdate(dryRun: boolean, daysAhead: number, by: s
   const currentByRoom: Record<string, Map<string, number>> = {};
 
   for (const room of IL_BUCO_ROOMS) {
-    schedules[room.name] = buildPriceSchedule(room.name, startDate, endDate, occByRoom, settings);
+    const peakBase = config.basePrices?.peak?.[room.name] ?? BASE_PRICES.peak[room.name];
+    schedules[room.name] = capToOta(
+      buildPriceSchedule(room.name, startDate, endDate, occByRoom, settings),
+      otaFor(room.listingId),
+      d => Math.max(priceFloor(room.name, d), isFiestasNight(d) ? peakBase : 0),
+    ).schedule;
     currentByRoom[room.name] = new Map((byRoom.get(room.name)?.dates ?? []).map(d => [d.date, d.price]));
   }
 
   const suiteNames = IL_BUCO_ROOMS.map(r => r.name);
-  const wholeHouseDays = schedules[suiteNames[0]].map((entry, i) => ({
+  const wholeHouseDays = capValueToOta(schedules[suiteNames[0]].map((entry, i) => ({
     date: entry.date,
     // wholeHousePrice clamps the bundle to [CASA_MIN, CASA_MAX] so a suite-level
     // discount (e.g. the last-minute ladder) can't drag the Casa under the floor
@@ -138,7 +149,7 @@ export async function runPricingUpdate(dryRun: boolean, daysAhead: number, by: s
       Math.max(CASA_MIN, priceFloor(WHOLE_HOUSE.name, entry.date)),
       CASA_MAX,
     ),
-  }));
+  })), otaFor(WHOLE_HOUSE.listingId), d => Math.max(CASA_MIN, priceFloor(WHOLE_HOUSE.name, d)));
 
   // ── 1b. Sanity gates — a violation aborts the live push ─────────────────────
   const gates = prePushGates(schedules, wholeHouseDays, currentByRoom, config.basePrices, config.wholeHouseFactor, startDate);

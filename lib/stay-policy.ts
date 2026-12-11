@@ -6,9 +6,9 @@
  *
  *  - Until Nov 1: high-season dates (Dec–Feb) bookable ONLY as the whole house —
  *    the 4 suites are closed (inventory 0) for those dates.
- *  - Super-high window (Dec 15–Jan 31): min stay 14 nights now; from Sep 1 it
- *    relaxes to 7 nights.
- *  - Fiestas (Dec 24–Jan 2): min stay 14 nights ALWAYS (no relaxation).
+ *  - Super-high window (Dec 15–Jan 31): min stay 2 (was 14, then 7; Ivan
+ *    2026-12-11 — the direct site follows Airbnb/Booking).
+ *  - Fiestas (Dec 24–Jan 2): min stay 3 (was 14).
  *  - Everywhere else: default min stay 2.
  *
  * All dates are config-overridable via the pricing config (stayPolicy key).
@@ -26,8 +26,10 @@ export interface StayPolicy {
 
 export const DEFAULT_STAY_POLICY: StayPolicy = {
   wholeHouseOnly: { start: '2026-12-01', end: '2027-02-28', until: '2026-11-01' },
-  superHigh: { start: '2026-12-15', end: '2027-01-31', minStayNow: 14, relaxFrom: '2026-09-01', minStayLater: 7 },
-  fiestas: { start: '2026-12-24', end: '2027-01-02', minStay: 14 },
+  // Ivan 2026-12-11 (q5526211 «Сайт как площадки»): the direct site takes the
+  // same short stays as Airbnb/Booking — 2 nights in January, 3 over the fiestas.
+  superHigh: { start: '2026-12-15', end: '2027-01-31', minStayNow: 2, relaxFrom: '2026-09-01', minStayLater: 2 },
+  fiestas: { start: '2026-12-24', end: '2027-01-02', minStay: 3 },
   defaultMinStay: 2,
 };
 

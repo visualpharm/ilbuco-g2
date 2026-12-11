@@ -956,6 +956,32 @@ export async function getPropertyAvailabilities(
   });
 }
 
+/** Nightly prices of Airbnb listings: listing_id → (date → USD price). */
+export async function getAirbnbPrices(
+  listingIds: string[],
+  startDate: string,
+  endDate: string
+): Promise<Map<string, Map<string, number>>> {
+  return strictRequest('listings(calendar)', `${HOSTEX_BASE}/listings/calendar`, {
+    method: 'POST',
+    headers: headers(),
+    body: JSON.stringify({ start_date: startDate, end_date: endDate, listings: listingIds.map(listing_id => ({ channel_type: 'airbnb', listing_id })) }),
+  }, body => {
+    const rows = (body as { data?: { listings?: unknown } }).data?.listings;
+    if (!Array.isArray(rows)) throw new Error('Hostex listings(calendar): success envelope missing data.listings');
+    const out = new Map<string, Map<string, number>>();
+    for (const l of rows as Array<{ listing_id?: unknown; calendar?: unknown }>) {
+      if (typeof l.listing_id !== 'string' || !Array.isArray(l.calendar)) continue;
+      const byDate = new Map<string, number>();
+      for (const day of l.calendar as Array<{ date?: unknown; price?: unknown }>) {
+        if (typeof day.date === 'string' && typeof day.price === 'number' && day.price > 0) byDate.set(day.date, day.price);
+      }
+      out.set(l.listing_id, byDate);
+    }
+    return out;
+  });
+}
+
 /** Listing-level inventory readback: `${channel_type}:${listing_id}` → (date → inventory). */
 export async function getListingInventories(
   listings: Array<{ channel_type: string; listing_id: string }>,
