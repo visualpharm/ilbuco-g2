@@ -54,6 +54,8 @@ export interface PinMessageData {
 
 /** Host's 18-second clip of the front door: touch the panel, code, ↵, green light, handle down. */
 export const DOOR_VIDEO_URL = 'https://www.youtube.com/shorts/pNSzziDel-w';
+/** Melody's 1-minute walk-through: front door, suite key, key box (codes blurred; public/guest/arrival.mp4). */
+export const ARRIVAL_VIDEO_URL = 'https://ilbuco.com.ar/guest/arrival.mp4';
 /** Four-step picture of the same keypad with ↵ circled (public/images/door-keypad.jpg). */
 export const DOOR_PICTURE_URL = 'https://ilbuco.com.ar/images/door-keypad.jpg';
 /** The key box next to each unit's door (public/images/key-box.jpg); its code is per unit and permanent. */
@@ -79,6 +81,7 @@ export function buildPinText(data: PinMessageData): string {
     msg += `It is the box next to the door of ${data.propertyName} / Es la caja al costado de la puerta de ${data.propertyName}:\n`;
     msg += `🖼 ${KEYBOX_PICTURE_URL}\n`;
     msg += `Every time you go out, leave the key in the box / Cada vez que salgas, dejá la llave en la caja.\n`;
+    msg += `🎥 Door, key and box / Puerta, llave y caja: ${ARRIVAL_VIDEO_URL}\n`;
   }
   msg += `\n`;
   msg += `How to open the front door: touch the black panel to light it up, type *${data.pin}* and press ↵ (bottom right). Green light → push the handle down.\n`;

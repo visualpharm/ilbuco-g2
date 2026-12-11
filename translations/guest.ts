@@ -79,6 +79,8 @@ Tiveram um serviço ruim, desculpe 😕`,
 
 Cada vez que salgas de la casa, dejá la llave de tu suite en la caja de llaves al lado de su puerta. Así no se pierde.
 
+:::video-arrival
+
 **Antes de irte:**
 - Dejá las llaves donde las encontraste.
 - Apagá los aires y las luces.
@@ -91,6 +93,8 @@ Cada vez que salgas de la casa, dejá la llave de tu suite en la caja de llaves 
 
 Every time you go out, leave your suite key in the key box next to its door. That way it never gets lost.
 
+:::video-arrival
+
 **Before you leave:**
 - Leave the keys where you found them.
 - Turn off the A/C and the lights.
@@ -102,6 +106,8 @@ Arriving earlier or leaving later? Message us and we'll sort it out.`,
 **Check-out:** até as 11:00.
 
 Sempre que sair da casa, deixe a chave da sua suíte na caixa de chaves ao lado da porta dela. Assim ela não se perde.
+
+:::video-arrival
 
 **Antes de sair:**
 - Deixe as chaves onde as encontrou.

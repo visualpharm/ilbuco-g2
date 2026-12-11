@@ -84,6 +84,15 @@ function renderContent(content: string, lang: Lang) {
   return content.split("\n\n").map((section, i) => {
     const trimmed = section.trim()
 
+    if (trimmed === ":::video-arrival") {
+      return (
+        <video key={i} controls playsInline preload="metadata" poster="/guest/arrival.jpg"
+               className="my-4 aspect-[9/16] w-full max-w-xs rounded-xl bg-stone-200">
+          <source src="/guest/arrival.mp4" type="video/mp4" />
+        </video>
+      )
+    }
+
     if (trimmed.startsWith(":::card-")) {
       const variant = trimmed.replace(":::card-", "").trim() as CardVariant
       return CARDS[variant] ? <ContactCard key={i} variant={variant} lang={lang} /> : null
