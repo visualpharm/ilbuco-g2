@@ -182,7 +182,7 @@ Algumas poucas coisas são pessoais e estão etiquetadas. Na dúvida, é só per
       emoji: "🧺",
       title: { es: "Ropa blanca y cosas de la casa", en: "Linens and house items", pt: "Roupa de cama e itens da casa" },
       content: {
-        es: `Toallas, sábanas, vajilla, almohadas, y ventiladores son **de la casa** y quedan para los próximos huéspedes. Por favor, dejá todo al salir.
+        es: `Toallas, sábanas, vajilla, almohadas y ventiladores son **de la casa** y quedan para los próximos huéspedes. Por favor, dejá todo al salir.
 
 ¿Te falta algo o necesitás uno extra? Escribinos y lo resolvemos.
 
