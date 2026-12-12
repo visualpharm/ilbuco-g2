@@ -27,6 +27,6 @@
 - Penthouse bathroom: under the facade window a washing machine in the corner and a corner shower in black-framed glass; the shower takes most of that wall but does not cover the window; the toilet is beside it on the facade wall, the vanity with a round mirror on the east wall (owner, 12.12.2026; walk video 7:48–8:00).
 - Wardrobes in every bedroom and the hall cabinet reach the ceiling; apartment kitchens have upper cabinets and a cabinet over the fridge up to the ceiling (owner, 12.12.2026).
 - Terrazzo: a see-through black-frame shelving unit with oak shelves stands between the bed alcove and the sofa and divides the two areas (owner, 12.12.2026; walk video 10:30, 10:57).
-- Every apartment bathroom has a washing machine (Terrazzo, Paraiso, Giardino, Penthouse); the ground-floor guest bathroom has none, the corner by its shower is empty (owner, 12.12.2026; photos par_bano, bano2).
+- Every bathroom has a washing machine — Terrazzo, Paraiso, Giardino, Penthouse and the ground-floor guest bathroom (owner, 12.12.2026: «у нас везде стиральные машины в ванных»).
 - Corner sofas only in the ground-floor common living; Paraiso has a straight sofa against the bedroom wall with a shelving unit south of it (owner, 12.12.2026; walk video 11:30).
 - Common hall: no rug; the chairs at the common table are all different (white, light grey, dark grey, blue-grey shells on oak legs) (owner, 12.12.2026; photos sala1, cocina).
