@@ -86,7 +86,7 @@ function renderContent(content: string, lang: Lang) {
 
     if (trimmed === ":::video-arrival") {
       return (
-        <video key={i} controls playsInline preload="metadata" poster="/guest/arrival.jpg"
+        <video key={`${i}-${lang}`} controls playsInline preload="metadata" poster="/guest/arrival.jpg"
                className="my-4 aspect-[9/16] w-full max-w-xs rounded-xl bg-stone-200">
           <source src="/guest/arrival.mp4" type="video/mp4" />
           {(["es", "en", "pt"] as const).map((l) => (
