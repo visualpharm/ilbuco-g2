@@ -99,7 +99,14 @@ def log_line(text):
     print(f'{now()} {text}', flush=True)
 
 
+FLASH_OFF = STATE / 'flash-disabled'
+
+
 def run_flash():
+    # 2026-12-12: z.ai GLM balance ran out (429 code 1113); Flash failed 159 ticks.
+    # The file switches Flash off without a deploy; the scheduler judges status.json itself.
+    if FLASH_OFF.exists():
+        return None, 'Flash disabled'
     # Flash only reads status.json now; a run past 300 s is a hang, not work.
     env = dict(os.environ, ZCODE_FLASH_TIMEOUT=str(min(int(os.environ.get('ZCODE_FLASH_TIMEOUT', '300')), 300)))
     try:
@@ -273,7 +280,7 @@ def main():
     EXECUTOR_STATUS.write_text(json.dumps(status, indent=1))
     log_line(f'direct={"ok" if direct_ok else "failed"} {round(direct_secs)}s'
              + (f' reason={direct_reason!r}' if direct_reason else '')
-             + (' flash=ok' if result else f' flash=failed n={status["consecutive_failures"]} error={error!r}')
+             + (' flash=ok' if result else ' flash=off' if error == 'Flash disabled' else f' flash=failed n={status["consecutive_failures"]} error={error!r}')
              + (f' local={local[:300]}' if local else ''))
 
 
