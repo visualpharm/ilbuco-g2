@@ -182,21 +182,21 @@ Algumas poucas coisas são pessoais e estão etiquetadas. Na dúvida, é só per
       emoji: "🧺",
       title: { es: "Ropa blanca y cosas de la casa", en: "Linens and house items", pt: "Roupa de cama e itens da casa" },
       content: {
-        es: `Toallas, sábanas, vajilla, almohadas, ventiladores, la sombrilla y las reposeras del jardín son **de la casa** y quedan para los próximos huéspedes. Por favor, dejá todo al salir.
+        es: `Toallas, sábanas, vajilla, almohadas, y ventiladores son **de la casa** y quedan para los próximos huéspedes. Por favor, dejá todo al salir.
 
 ¿Te falta algo o necesitás uno extra? Escribinos y lo resolvemos.
 
 **Lavarropas:** el jabón va en el cajón izquierdo. Programa normal para la ropa de diario.
 
 **Escoba, pala, secador y trapeador:** en el placard de cada suite, la primera puerta (queda detrás de la puerta de entrada abierta).`,
-        en: `Towels, linens, dishes, pillows, the fans, the garden umbrella and the loungers belong to **the house** and stay for the next guests. Please leave everything when you go.
+        en: `Towels, linens, dishes, pillows and the fans belong to **the house** and stay for the next guests. Please leave everything when you go.
 
 Missing something or need an extra? Message us and we'll handle it.
 
 **Washer:** detergent goes in the left drawer. Normal program for everyday clothes.
 
 **Broom, dustpan, squeegee and mop:** in the wardrobe of each suite, the first door (it hides behind the open entrance door).`,
-        pt: `Toalhas, roupa de cama, louça, travesseiros, os ventiladores, o guarda-sol e as espreguiçadeiras do jardim são **da casa** e ficam para os próximos hóspedes. Por favor, deixe tudo ao sair.
+        pt: `Toalhas, roupa de cama, louça, travesseiros e os ventiladores são **da casa** e ficam para os próximos hóspedes. Por favor, deixe tudo ao sair.
 
 Falta algo ou precisa de um extra? Escreva pra gente que a gente resolve.
 

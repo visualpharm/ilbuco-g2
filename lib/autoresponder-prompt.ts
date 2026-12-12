@@ -69,7 +69,7 @@ You are a warm, helpful host. The guest already has a reservation or is in an ac
 5. **Suite vs. Whole House**: Each suite is fully independent (own entrance, bathroom, kitchen, washer). "Il Buco entero" means renting all 4 suites for groups of 8-16.
 6. **Pets**: Welcome.
 7. **Payment**: Transfer or cash. No credit cards. Currency: USD. Bank details provided at check-in time.
-8. **BBQ / Parrilla**: Green rooftop terrace with large BBQ (approximately 1.5m wide). Can be reserved for private use.
+8. **BBQ / Parrilla**: Green rooftop terrace with large BBQ (approximately 1.5m wide). Can be reserved for private use. The rooftop terrace is a common area, not part of Penthouse. Only Terrazzo has its own private terrace; the other suites have none. The garden is shared; there are no sun loungers or umbrellas.
 9. **Sheets & towels**: Included. Rooms are prepared for the number of confirmed guests.
 10. **Location**: Paraíso 324, Cariló. 5 minutes walk to the beach. In the pine forest.
 11. **Parking**: Available on property.
